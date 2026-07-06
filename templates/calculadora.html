@@ -1,0 +1,153 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="d-flex">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" class="logo-img">
+            <h2>SimLab</h2>
+            <p>Versión 1.0</p>
+        </div>
+
+        <a href="/dashboard"><i class="bi bi-house-door-fill"></i> Panel Principal</a>
+        <a href="/calculadora"><i class="bi bi-calculator-fill"></i> Calculadora</a>
+        <a href="/covid"><i class="bi bi-virus2"></i> COVID</a>
+        <a href="/proyecto3"><i class="bi bi-bar-chart-fill"></i> Proyecto 3</a>
+        <a href="/biblioteca"><i class="bi bi-book-half"></i> Biblioteca</a>
+        <a href="/acerca"><i class="bi bi-info-circle-fill"></i> Acerca</a>
+
+    </div>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <div>
+                <h1 class="titulo">Calculadora de Simulación</h1>
+                <p class="descripcion">
+                    Herramienta didáctica para resolver ejercicios desarrollados en clases.
+                </p>
+            </div>
+
+            <div class="datos">
+                <p><strong>Proyecto:</strong> Calculadora</p>
+                <p><strong>Métodos:</strong> 19 herramientas</p>
+                <p><strong>Autor:</strong> Jhoel Fernandez</p>
+            </div>
+
+        </div>
+
+        <section class="sim-card p-4 mb-4 calc-intro">
+
+            <div>
+                <h3>¿Cómo usar esta calculadora?</h3>
+                <p>
+                    Selecciona un método, ingresa los datos del ejercicio y presiona resolver.
+                    El sistema mostrará fórmula, procedimiento, tabla, interpretación y una guía para defensa.
+                </p>
+            </div>
+
+            <div class="calc-kpis">
+
+                <div>
+                    <span>7</span>
+                    <small>Generadores</small>
+                </div>
+
+                <div>
+                    <span>4</span>
+                    <small>Pruebas estadísticas</small>
+                </div>
+
+                <div>
+                    <span>4</span>
+                    <small>Autómatas</small>
+                </div>
+
+                <div>
+                    <span>4</span>
+                    <small>Modelos aplicados</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="sim-card p-4 mb-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div>
+                    <h3>Catálogo de ejercicios</h3>
+                    <p class="descripcion mb-0">
+                        Cada tarjeta representa un tema visto en la materia.
+                    </p>
+                </div>
+
+                <div class="buscador-metodos">
+                    <i class="bi bi-search"></i>
+                    <input id="filtroMetodos" type="text" placeholder="Buscar método o ejercicio...">
+                </div>
+
+            </div>
+
+            <div id="catalogoMetodos" class="metodos-grid mt-4"></div>
+
+        </section>
+
+        <section class="sim-card p-4 mb-4">
+
+            <div class="row g-3 align-items-end">
+
+                <div class="col-md-8">
+                    <label class="form-label">Método seleccionado</label>
+                    <select id="selectorMetodo" class="form-control"></select>
+                </div>
+
+                <div class="col-md-4">
+                    <button id="btnCargarEjemplo" class="btn btn-outline-info w-100">
+                        <i class="bi bi-database-fill"></i> Cargar datos ejemplo
+                    </button>
+                </div>
+
+            </div>
+
+            <div id="fichaMetodo" class="ficha-metodo mt-4"></div>
+
+            <hr class="linea-suave">
+
+            <h3 id="tituloFormulario">Parámetros</h3>
+
+            <form id="formCalculadora" class="mt-4">
+
+                <div id="camposCalculadora" class="row g-3"></div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-play-circle-fill"></i> Resolver ejercicio
+                    </button>
+                </div>
+
+            </form>
+
+            <p id="estadoCalculadora" class="descripcion mt-3"></p>
+
+        </section>
+
+        <section id="resultadoCalculadora" class="sim-card p-4 resultado-calculadora">
+            <h3>Resultado</h3>
+            <p class="descripcion">
+                Selecciona un método, ingresa los datos y presiona resolver. Aquí aparecerá el desarrollo completo.
+            </p>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/calculadora.js') }}"></script>
+
+{% endblock %}

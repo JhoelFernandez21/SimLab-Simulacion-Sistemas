@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="d-flex">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" class="logo-img">
+            <h2>SimLab</h2>
+            <p>Simulacion de Sistemas</p>
+        </div>
+
+        <a href="/dashboard"><i class="bi bi-house-door-fill"></i> Panel Principal</a>
+        <a href="/calculadora"><i class="bi bi-calculator-fill"></i> Calculadora</a>
+        <a href="/covid"><i class="bi bi-virus2"></i> COVID</a>
+        <a href="/proyecto3"><i class="bi bi-bar-chart-fill"></i> Proyecto 3</a>
+        <a href="/biblioteca"><i class="bi bi-book-half"></i> Biblioteca</a>
+        <a href="/acerca"><i class="bi bi-info-circle-fill"></i> Acerca</a>
+
+    </div>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <div>
+                <h1 class="titulo">Planta Procesadora de Quinua</h1>
+                <p class="descripcion">
+                    Simulación Lotka-Volterra aplicada al stock y procesamiento industrial.
+                </p>
+            </div>
+
+            <div class="datos">
+                <p><strong>Modelo:</strong> Lotka-Volterra</p>
+                <p><strong>Variable x:</strong> Stock de quinua</p>
+                <p><strong>Variable y:</strong> Nivel de procesamiento</p>
+            </div>
+
+        </div>
+
+        <div class="lotka-layout">
+
+            <section class="sim-card p-4">
+
+                <h3 class="mb-4">Parámetros del modelo</h3>
+
+                <form id="formProyecto3">
+
+                    <div class="mb-3">
+                        <label class="form-label">Stock inicial de quinua (kg)</label>
+                        <input type="number" id="stockInicial" class="form-control" value="10000" min="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Procesamiento inicial (kg/día)</label>
+                        <input type="number" id="procesamientoInicial" class="form-control" value="2000" min="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">α - Tasa de llegada de quinua</label>
+                        <input type="number" id="alpha" class="form-control" value="0.12" step="0.01" min="0">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">β - Tasa de consumo por procesamiento</label>
+                        <input type="number" id="beta" class="form-control" value="0.00002" step="0.000001" min="0">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">δ - Conversión de stock en producción</label>
+                        <input type="number" id="delta" class="form-control" value="0.00001" step="0.000001" min="0">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">γ - Reducción por mantenimiento o fallas</label>
+                        <input type="number" id="gamma" class="form-control" value="0.08" step="0.01" min="0">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Tiempo total de simulación</label>
+                        <input type="number" id="tiempoTotal" class="form-control" value="120" min="1">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Paso de tiempo</label>
+                        <input type="number" id="pasoTiempo" class="form-control" value="0.1" step="0.01" min="0.01">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-play-circle-fill"></i> Ejecutar simulación
+                    </button>
+
+                    <p id="estadoProyecto3" class="mt-3 text-center descripcion"></p>
+
+                </form>
+
+            </section>
+
+            <section class="sim-card p-4">
+
+                <div class="formula-box mb-4">
+                    <h3>Modelo matemático</h3>
+                    <p><strong>dx/dt = αx - βxy</strong></p>
+                    <p><strong>dy/dt = δxy - γy</strong></p>
+                    <small>
+                        x representa el stock de quinua disponible y representa el nivel de procesamiento de la planta.
+                    </small>
+                </div>
+
+                <div class="lotka-stats">
+
+                    <div class="stat-mini quinua">
+                        <span id="stockFinal">0</span>
+                        <small>Stock final</small>
+                    </div>
+
+                    <div class="stat-mini procesamiento">
+                        <span id="procesamientoFinal">0</span>
+                        <small>Procesamiento final</small>
+                    </div>
+
+                    <div class="stat-mini quinua">
+                        <span id="stockMaximo">0</span>
+                        <small>Stock máximo</small>
+                    </div>
+
+                    <div class="stat-mini procesamiento">
+                        <span id="procesamientoMaximo">0</span>
+                        <small>Procesamiento máximo</small>
+                    </div>
+
+                </div>
+
+                <div class="interpretacion-box mt-4">
+                    <h4>Interpretación</h4>
+                    <p id="interpretacionProyecto3">
+                        Ejecuta la simulación para interpretar el comportamiento del sistema.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+        <section class="sim-card p-4 mt-4">
+            <h3>Evolución del sistema</h3>
+            <canvas id="graficaProyecto3"></canvas>
+        </section>
+
+        <section class="sim-card p-4 mt-4">
+            <h3>Resultados numéricos</h3>
+
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Tiempo</th>
+                            <th>Stock de quinua</th>
+                            <th>Procesamiento</th>
+                            <th>dx/dt</th>
+                            <th>dy/dt</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaProyecto3"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/proyecto3.js') }}"></script>
+
+{% endblock %}

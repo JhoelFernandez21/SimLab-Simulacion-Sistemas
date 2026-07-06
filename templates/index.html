@@ -1,0 +1,74 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="hero hero-premium">
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container text-center">
+
+        <div class="hero-card">
+
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" class="hero-logo-img">
+
+            <div class="hero-badge">
+                Proyecto Integrador de Simulación de Sistemas
+            </div>
+
+            <h1 class="hero-title">
+                SimLab
+            </h1>
+
+            <h3 class="hero-subtitle">
+                Laboratorio Virtual de Simulación de Sistemas
+            </h3>
+
+            <p class="hero-text">
+                Aprende • Simula • Analiza
+            </p>
+
+            <div class="hero-author">
+                Desarrollado por <strong>JHOEL FERNANDEZ</strong>
+            </div>
+
+            <div class="hero-modules">
+
+                <div>
+                    <span>19</span>
+                    <small>Métodos de calculadora</small>
+                </div>
+
+                <div>
+                    <span>3</span>
+                    <small>Proyectos integrados</small>
+                </div>
+
+                <div>
+                    <span>Python</span>
+                    <small>Lenguaje principal</small>
+                </div>
+
+            </div>
+
+            <div class="hero-buttons">
+
+                <a href="/dashboard" class="btn btn-primary btn-lg">
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar al laboratorio
+                </a>
+
+                <a href="/acerca" class="btn btn-outline-info btn-lg">
+                    <i class="bi bi-info-circle-fill"></i> Ver información
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

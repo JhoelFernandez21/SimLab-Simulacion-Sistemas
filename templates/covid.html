@@ -1,0 +1,276 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="d-flex">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" class="logo-img">
+            <h2>SimLab</h2>
+            <p>Versión 1.0</p>
+        </div>
+
+        <a href="/dashboard"><i class="bi bi-house-door-fill"></i> Panel Principal</a>
+        <a href="/calculadora"><i class="bi bi-calculator-fill"></i> Calculadora</a>
+        <a href="/covid"><i class="bi bi-virus2"></i> COVID</a>
+        <a href="/proyecto3"><i class="bi bi-bar-chart-fill"></i> Proyecto 3</a>
+        <a href="/biblioteca"><i class="bi bi-book-half"></i> Biblioteca</a>
+        <a href="/acerca"><i class="bi bi-info-circle-fill"></i> Acerca</a>
+
+    </div>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <div>
+                <h1 class="titulo">Simulador Celular de COVID</h1>
+                <p class="descripcion">
+                    Simulación visual de contagio, recuperación, fallecimiento y vacunación en una población.
+                </p>
+            </div>
+
+            <div class="datos">
+                <p><strong>Modelo:</strong> Autómata celular 2D</p>
+                <p><strong>Vecindad:</strong> Moore (8 vecinos)</p>
+                <p><strong>Estados:</strong> 5 estados dinámicos</p>
+            </div>
+
+        </div>
+
+        <div class="covid-premium-layout">
+
+            <section class="sim-card p-4">
+
+                <h3 class="mb-3">Controles de simulación</h3>
+
+                <form id="formCovid">
+
+                    <div class="mb-3">
+                        <label class="form-label">Tamaño de la cuadrícula</label>
+                        <input type="number" id="tamanoCovid" class="form-control" value="25" min="5" max="60">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Infectados iniciales</label>
+                        <input type="number" id="infectadosCovid" class="form-control" value="5" min="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Probabilidad de contagio (%)</label>
+                        <input type="number" id="contagioCovid" class="form-control" value="25" min="0" max="100">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Días para recuperación</label>
+                        <input type="number" id="recuperacionCovid" class="form-control" value="8" min="1">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Probabilidad de fallecimiento (%)</label>
+                        <input type="number" id="fallecimientoCovid" class="form-control" value="2" min="0" max="100">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Probabilidad de vacunación diaria (%)</label>
+                        <input type="number" id="vacunacionCovid" class="form-control" value="1" min="0" max="100">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Días simulados</label>
+                        <input type="number" id="diasCovid" class="form-control" value="40" min="1" max="365">
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Semilla aleatoria</label>
+                        <input type="number" id="semillaCovid" class="form-control" value="123">
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-play-circle-fill"></i> Ejecutar simulación
+                        </button>
+                    </div>
+
+                    <p id="estadoSimulacion" class="mt-3 descripcion"></p>
+
+                </form>
+
+                <hr class="linea-suave">
+
+                <h4 class="mb-3">Reproducción temporal</h4>
+
+                <div class="control-tiempo">
+                    <button id="btnDiaAnterior" class="btn btn-outline-light btn-sm" type="button">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+
+                    <button id="btnPlayCovid" class="btn btn-primary btn-sm" type="button">
+                        <i class="bi bi-play-fill"></i> Reproducir
+                    </button>
+
+                    <button id="btnPausarCovid" class="btn btn-outline-light btn-sm" type="button">
+                        <i class="bi bi-pause-fill"></i> Pausar
+                    </button>
+
+                    <button id="btnDiaSiguiente" class="btn btn-outline-light btn-sm" type="button">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+
+                    <button id="btnReiniciarCovid" class="btn btn-outline-info btn-sm" type="button">
+                        <i class="bi bi-arrow-clockwise"></i> Reiniciar
+                    </button>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label">
+                        Día <span id="diaActualCovid">0</span> de <span id="totalDiasCovid">0</span>
+                    </label>
+                    <input type="range" id="sliderDiaCovid" class="form-range" min="0" max="0" value="0">
+                </div>
+
+            </section>
+
+            <section class="covid-main-panel">
+
+                <div class="covid-stats covid-stats-5 mb-4">
+
+                    <div class="stat-mini sano">
+                        <span id="statSanos">0</span>
+                        <small>Sanos</small>
+                    </div>
+
+                    <div class="stat-mini infectado">
+                        <span id="statInfectados">0</span>
+                        <small>Infectados</small>
+                    </div>
+
+                    <div class="stat-mini recuperado">
+                        <span id="statRecuperados">0</span>
+                        <small>Recuperados</small>
+                    </div>
+
+                    <div class="stat-mini fallecido">
+                        <span id="statFallecidos">0</span>
+                        <small>Fallecidos</small>
+                    </div>
+
+                    <div class="stat-mini vacunado">
+                        <span id="statVacunados">0</span>
+                        <small>Vacunados</small>
+                    </div>
+
+                </div>
+
+                <section class="sim-card p-4 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                        <h3 class="mb-0">Mapa de simulación</h3>
+
+                        <div class="leyenda-covid">
+                            <span><b class="leyenda sano"></b> Sano</span>
+                            <span><b class="leyenda infectado"></b> Infectado</span>
+                            <span><b class="leyenda recuperado"></b> Recuperado</span>
+                            <span><b class="leyenda fallecido"></b> Fallecido</span>
+                            <span><b class="leyenda vacunado"></b> Vacunado</span>
+                        </div>
+                    </div>
+
+                    <div id="tableroCovid" class="covid-grid mt-3"></div>
+                </section>
+
+                <section class="sim-card p-4 mb-4">
+                    <h3>Evolución temporal</h3>
+                    <canvas id="graficaCovid"></canvas>
+                </section>
+
+                <div class="covid-info-grid">
+
+                    <section class="sim-card p-4">
+                        <h3>Indicadores generales</h3>
+
+                        <div class="calc-resumen mt-4">
+                            <div class="calc-stat">
+                                <span id="covidPoblacionTotal">0</span>
+                                <small>Población total</small>
+                            </div>
+                            <div class="calc-stat">
+                                <span id="covidPicoInfectados">0</span>
+                                <small>Pico de infectados</small>
+                            </div>
+                            <div class="calc-stat">
+                                <span id="covidDiaPico">0</span>
+                                <small>Día del pico</small>
+                            </div>
+                            <div class="calc-stat">
+                                <span id="covidTasaAtaque">0%</span>
+                                <small>Tasa de ataque</small>
+                            </div>
+                            <div class="calc-stat">
+                                <span id="covidTasaLetalidad">0%</span>
+                                <small>Tasa de letalidad</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="sim-card p-4">
+                        <h3>Reglas del modelo</h3>
+
+                        <div class="reglas-cards">
+                            <div class="regla-card regla-contagio">
+                                <h4>Contagio</h4>
+                                <p>Una persona sana puede contagiarse si tiene vecinos infectados.</p>
+                            </div>
+
+                            <div class="regla-card regla-recuperacion">
+                                <h4>Recuperación</h4>
+                                <p>Después de cierto número de días, una persona infectada puede recuperarse.</p>
+                            </div>
+
+                            <div class="regla-card regla-fallecimiento">
+                                <h4>Fallecimiento</h4>
+                                <p>Una fracción de los infectados puede fallecer según la probabilidad indicada.</p>
+                            </div>
+
+                            <div class="regla-card regla-vacunacion">
+                                <h4>Vacunación</h4>
+                                <p>Las personas sanas también pueden pasar al estado vacunado y quedar inmunes.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <section class="sim-card p-4 mt-4">
+                    <h3>Resultados numéricos</h3>
+
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Día</th>
+                                    <th>Sanos</th>
+                                    <th>Infectados</th>
+                                    <th>Recuperados</th>
+                                    <th>Fallecidos</th>
+                                    <th>Vacunados</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaResumenCovid"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/covid.js') }}"></script>
+
+{% endblock %}

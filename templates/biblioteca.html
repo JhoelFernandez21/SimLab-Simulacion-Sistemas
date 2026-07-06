@@ -1,0 +1,159 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="d-flex">
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.svg') }}" class="logo-img">
+            <h2>SimLab</h2>
+            <p>Versión 1.0</p>
+        </div>
+
+        <a href="/dashboard"><i class="bi bi-house-door-fill"></i> Panel Principal</a>
+        <a href="/calculadora"><i class="bi bi-calculator-fill"></i> Calculadora</a>
+        <a href="/covid"><i class="bi bi-virus2"></i> COVID</a>
+        <a href="/proyecto3"><i class="bi bi-bar-chart-fill"></i> Proyecto 3</a>
+        <a href="/biblioteca"><i class="bi bi-book-half"></i> Biblioteca</a>
+        <a href="/acerca"><i class="bi bi-info-circle-fill"></i> Acerca</a>
+
+    </div>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <div>
+                <h1 class="titulo">Biblioteca de Simulación</h1>
+                <p class="descripcion">
+                    Conceptos, fórmulas y reglas utilizadas dentro del laboratorio.
+                </p>
+            </div>
+
+            <div class="datos">
+                <p><strong>Sección:</strong> Aprendizaje</p>
+                <p><strong>Objetivo:</strong> Comprender métodos</p>
+                <p><strong>Autor:</strong> Jhoel Fernandez</p>
+            </div>
+
+        </div>
+
+        <section class="sim-card p-4 mb-4">
+
+            <h3>¿Para qué sirve esta biblioteca?</h3>
+
+            <p class="descripcion">
+                Esta sección resume los conceptos principales usados en los tres proyectos.
+                La idea es que cualquier usuario pueda entrar al sistema, entender qué está
+                haciendo cada módulo y relacionar la teoría con la simulación.
+            </p>
+
+        </section>
+
+        <div class="biblioteca-grid">
+
+            <section class="biblioteca-card">
+                <i class="bi bi-shuffle"></i>
+                <h3>Números pseudoaleatorios</h3>
+                <p>
+                    Son valores generados mediante algoritmos determinísticos, pero que buscan
+                    comportarse como números aleatorios. Se utilizan como base para simulaciones.
+                </p>
+                <div class="biblioteca-formula">
+                    rᵢ = Xᵢ / m
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-calculator-fill"></i>
+                <h3>Generadores congruenciales</h3>
+                <p>
+                    Producen una secuencia aplicando una fórmula con semilla, multiplicador,
+                    incremento y módulo. Permiten generar datos para experimentos de simulación.
+                </p>
+                <div class="biblioteca-formula">
+                    Xᵢ₊₁ = (aXᵢ + c) mod m
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-clipboard-data-fill"></i>
+                <h3>Pruebas estadísticas</h3>
+                <p>
+                    Sirven para verificar si los números pseudoaleatorios tienen propiedades
+                    adecuadas de uniformidad, promedio, varianza e independencia.
+                </p>
+                <div class="biblioteca-formula">
+                    χ²₀ = Σ[(Eᵢ − Oᵢ)² / Eᵢ]
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-dice-5-fill"></i>
+                <h3>Monte Carlo</h3>
+                <p>
+                    Método que usa números aleatorios para representar escenarios con incertidumbre.
+                    Cada número se asocia a un evento mediante probabilidades acumuladas.
+                </p>
+                <div class="biblioteca-formula">
+                    rᵢ → intervalo → resultado
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-grid-3x3-gap-fill"></i>
+                <h3>Autómatas celulares</h3>
+                <p>
+                    Modelos discretos donde cada celda cambia de estado según reglas locales.
+                    Son útiles para simular epidemias, incendios, tráfico o crecimiento urbano.
+                </p>
+                <div class="biblioteca-formula">
+                    estado futuro = regla(vecindad)
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-virus2"></i>
+                <h3>Modelo COVID</h3>
+                <p>
+                    Representa personas en una cuadrícula. Cada persona puede estar sana,
+                    infectada, recuperada, fallecida o vacunada. El contagio depende de vecinos.
+                </p>
+                <div class="biblioteca-formula">
+                    S → I → R / F
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-graph-up-arrow"></i>
+                <h3>Lotka-Volterra</h3>
+                <p>
+                    Modelo dinámico usado para analizar la interacción entre dos variables.
+                    En este proyecto se adapta al stock de quinua y al procesamiento industrial.
+                </p>
+                <div class="biblioteca-formula">
+                    dx/dt = αx − βxy
+                </div>
+            </section>
+
+            <section class="biblioteca-card">
+                <i class="bi bi-lightbulb-fill"></i>
+                <h3>Interpretación de resultados</h3>
+                <p>
+                    Una simulación no solo entrega números. También permite analizar escenarios,
+                    comparar comportamientos y tomar decisiones según la evolución del sistema.
+                </p>
+                <div class="biblioteca-formula">
+                    datos → simulación → análisis
+                </div>
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}

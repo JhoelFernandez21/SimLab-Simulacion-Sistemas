@@ -1,0 +1,150 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+
+<div class="d-flex">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+
+        <img src="{{ url_for('static', filename='img/logo.svg') }}"
+        class="logo-img">
+
+        <h2>SimLab</h2>
+
+            <p>Simulacion de Sistemas</p>
+
+        </div>
+
+        <a href="/">🏠 Inicio</a>
+
+        <a href="/calculadora">🧮 Calculadora</a>
+
+        <a href="/covid">🦠 COVID</a>
+
+        <a href="/proyecto3">📈 Proyecto 3</a>
+
+        <a href="/biblioteca">📚 Biblioteca</a>
+
+        <a href="/acerca">ℹ Acerca</a>
+
+    </div>
+
+    <!-- Contenido -->
+
+    <div class="contenido">
+
+        <div class="encabezado">
+
+    <div>
+
+        <h1 class="titulo">
+
+            Panel Principal
+
+        </h1>
+
+        <p class="descripcion">
+
+            Laboratorio Virtual de Simulación de Sistemas
+
+        </p>
+
+    </div>
+
+    <div class="datos">
+
+        <p><strong>Materia:</strong> Simulación de Sistemas</p>
+
+        <p><strong>Proyecto:</strong> SimLab</p>
+
+        <p><strong>Versión:</strong> 1.0 Alpha</p>
+
+    </div>
+
+</div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-md-4">
+
+                <div class="card sim-card">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-calculator fs-1"></i>
+
+                        <h3>Calculadora</h3>
+
+                        <p>Todos los ejercicios de simulación.</p>
+
+                        <a href="/calculadora" class="btn btn-primary">
+
+                            Abrir
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card sim-card">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-virus fs-1"></i>
+
+                        <h3>COVID</h3>
+
+                        <p>Modelo de propagación.</p>
+
+                        <a href="/covid" class="btn btn-primary">
+
+                            Abrir
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card sim-card">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-bar-chart-line fs-1"></i>
+
+                        <h3>Proyecto 3</h3>
+
+                        <p>Próximamente.</p>
+
+                        <a href="/proyecto3" class="btn btn-primary">
+
+                            Abrir
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
